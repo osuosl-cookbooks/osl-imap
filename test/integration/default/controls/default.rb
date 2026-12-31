@@ -17,6 +17,10 @@ control 'default' do
     it { should be_running }
   end
 
+  describe command 'doveconf -h login_log_format_elements' do
+    its('stdout') { should cmp "user=<%u> method=%m rip=%r lip=%l mpid=%e %c %k session=<%{session}>\n" }
+  end
+
   %w(993 995).each do |p|
     describe port p do
       it { should be_listening }

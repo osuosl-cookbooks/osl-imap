@@ -68,6 +68,8 @@ describe 'osl-imap-test::auth_sql' do
             auth_username_format = %Lu
             mail_location = maildir:~/Maildir
             mbox_write_locks = dotlock fcntl
+            # The stock list plus %k, the TLS version and cipher
+            login_log_format_elements = user=<%u> method=%m rip=%r lip=%l mpid=%e %c %k session=<%{session}>
 
             passdb {
               args = /etc/dovecot/dovecot-sql.conf.ext

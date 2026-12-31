@@ -10,6 +10,11 @@ Requirements
 - AlmaLinux 9
 - AlmaLinux 10
 
+## TLS logging
+
+Dovecot's login lines in the mail log include the TLS version and cipher of the
+connection (`login_log_format_elements` includes `%k`).
+
 ## Resources
 
 - [osl_imap_dovecot](documentation/osl_imap_dovecot.md)

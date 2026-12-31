@@ -4,6 +4,8 @@ auth_mechanisms = <%= @auth_mechanisms %>
 auth_username_format = <%= @auth_username_format %>
 mail_location = <%= @mail_location %>
 mbox_write_locks = <%= @mbox_write_locks %>
+# The stock list plus %k, the TLS version and cipher
+login_log_format_elements = <%= 'user=<%u> method=%m rip=%r lip=%l mpid=%e %c %k session=<%{session}>' %>
 <% unless @passdb.empty? -%>
 
 passdb {
